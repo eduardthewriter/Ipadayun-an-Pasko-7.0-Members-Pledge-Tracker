@@ -29,15 +29,6 @@ function rankMembers(entries) {
   });
 }
 
-function configureAdminLink() {
-  const link = document.querySelector("#admin-link");
-  const { hostname, pathname } = window.location;
-  const owner = hostname.match(/^([a-z\d-]+)\.github\.io$/i)?.[1];
-  if (!link || !owner) return;
-  const repository = pathname.split("/")[1] || hostname;
-  link.href = `https://github.com/${owner}/${encodeURIComponent(repository)}/blob/HEAD/rankings.json`;
-}
-
 async function loadRankings() {
   const status = document.querySelector("#status");
   try {
@@ -84,5 +75,4 @@ async function loadRankings() {
   }
 }
 
-configureAdminLink();
 loadRankings();

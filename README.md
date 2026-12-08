@@ -6,7 +6,7 @@ Each Rotaract member has a ₱7,000–₱8,000 pledge for Ipadayun An Pasko 7.0.
 
 1. Create a separate GitHub repository and upload the contents of this folder to its root. Include `.nojekyll`.
 2. In **Settings → Pages**, choose **Deploy from a branch**, then **main → / (root)**. Keep the publishing branch as the repository’s default branch.
-3. Share the link shown in **Settings → Pages**. On a standard GitHub Pages address, **Admin** opens the repository’s `rankings.json` on GitHub.
+3. Share the link shown in **Settings → Pages**. **Admin** opens `rankings.json` on the current tracker’s `main` branch. If you deploy a copy from another repository, update the Admin URLs in `index.html` and `admin.html`.
 
 ## Update the rankings
 
@@ -25,7 +25,7 @@ Publish only names and totals that the club intends to share publicly. Repositor
 
 ## Netlify or a custom domain
 
-For Netlify, import the new GitHub repository, leave the build command blank, and use `.` as the publish directory. Updates still come from GitHub commits. On Netlify or a custom domain, **Admin** opens the local instructions in `admin.html`. To link directly to your repository there, set the Admin link in `index.html` to `https://github.com/YOUR-ACCOUNT/YOUR-REPOSITORY/blob/HEAD/rankings.json`.
+For Netlify, import the GitHub repository, leave the build command blank, and use `.` as the publish directory. Updates still come from GitHub commits. The Admin link works on Netlify and custom domains because it points directly to GitHub.
 
 ## Local preview
 
