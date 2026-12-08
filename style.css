@@ -1,0 +1,86 @@
+:root {
+  color-scheme: dark;
+  --wine: #24090b;
+  --forest: #0b271d;
+  --cream: #fff5e0;
+  --muted: #d9c9b1;
+  --gold: #f4d17c;
+  --edge: #c4984c55;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--cream);
+  background: #071b14;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 88% 10%, #73101499, transparent 47%),
+    linear-gradient(#310e11 0%, #1d1611 43%, #0a2a1e 75%, #071b14);
+  line-height: 1.55;
+}
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.wrap { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+.topbar { background: var(--wine); border-bottom: 1px solid var(--edge); }
+.topbar nav { display: flex; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; flex-wrap: wrap; padding-block: .9rem; }
+.topbar a { text-decoration: none; }
+.topbar a:hover { color: var(--gold); }
+.brand { font: 700 1.2rem Georgia, serif; }
+.brand span { padding-left: .35rem; color: var(--gold); font: 600 .875rem "Segoe UI", sans-serif; }
+.navlinks { display: flex; gap: clamp(.8rem, 3vw, 1.6rem); align-items: center; font-size: .9rem; }
+.navlinks a:last-child { border: 1px solid var(--edge); border-radius: 999px; padding: .3rem .8rem; }
+.banner { max-width: 83rem; margin-inline: auto; }
+.banner img { display: block; width: 100%; height: auto; mask-image: linear-gradient(black 95%, transparent); }
+.content { position: relative; margin-top: clamp(-1.6rem, -2vw, -.25rem); }
+h2, h3, p { margin: 0; }
+h2 { font: 700 clamp(1.6rem, 4.5vw, 2.35rem)/1.15 Georgia, serif; }
+.progress-card, .panel, .tiers article { border: 1px solid var(--edge); border-radius: 1rem; }
+.progress-card {
+  display: grid;
+  grid-template-columns: minmax(12rem, auto) minmax(0, 1fr);
+  align-items: center;
+  gap: .75rem 2rem;
+  background: linear-gradient(120deg, #321510, #201c15);
+  box-shadow: 0 14px 40px #0004;
+  padding: clamp(1rem, 3vw, 1.65rem);
+}
+.progress-card h2 { font: 600 1rem "Segoe UI", sans-serif; color: var(--muted); }
+.pledge-card { margin-bottom: 1rem; }
+.pledge-card > p { color: var(--muted); }
+.total { color: var(--gold); font: 700 clamp(2.2rem, 6vw, 3.3rem)/1.2 Georgia, serif; overflow-wrap: anywhere; }
+.goal p { display: flex; justify-content: space-between; gap: .75rem; }
+.goal strong { color: var(--gold); }
+progress { width: 100%; height: .7rem; display: block; margin-top: .65rem; border: 0; border-radius: 1rem; overflow: hidden; background: #ffffff24; color: var(--gold); }
+progress::-webkit-progress-bar { background: #ffffff24; }
+progress::-webkit-progress-value { background: linear-gradient(90deg, #bc7b32, var(--gold)); }
+progress::-moz-progress-bar { background: var(--gold); }
+.panel { margin-top: 2rem; overflow: hidden; background: #10281f; }
+.panel-heading { padding: clamp(1rem, 3vw, 1.65rem); }
+.panel-heading p, .tiers p, .status { color: var(--muted); margin-top: .35rem; }
+.status { padding: 1.25rem clamp(1rem, 3vw, 1.65rem); border-top: 1px solid var(--edge); margin: 0; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th, td { padding: .8rem clamp(.55rem, 2.2vw, 1.4rem); text-align: left; border-top: 1px solid var(--edge); overflow-wrap: anywhere; }
+thead { color: var(--gold); background: #ffffff07; font-size: .875rem; }
+thead th:first-child { width: clamp(3.2rem, 12%, 6rem); }
+thead th:last-child { width: clamp(6rem, 32%, 12rem); }
+th:last-child, td:last-child { text-align: right; }
+td { font-variant-numeric: tabular-nums; }
+td:first-child { color: var(--gold); font-weight: 700; }
+.pledge-status { display: block; margin-top: .2rem; color: var(--muted); font-size: .875rem; }
+tbody tr:nth-child(even) { background: #ffffff06; }
+.incentives { margin-block: 2.5rem; }
+.incentives h2 { margin-bottom: 1rem; }
+.tiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.tiers article { background: #10281f; padding: clamp(1rem, 3vw, 1.5rem); }
+.tiers h3 { font-size: 1rem; }
+.range { display: block; margin-block: .4rem; color: var(--gold); font: 700 1.65rem Georgia, serif; }
+footer { border-top: 1px solid var(--edge); padding-block: 1.1rem 2rem; color: var(--muted); font-size: .875rem; }
+footer span { color: var(--gold); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.admin-page { padding-block: 2rem; }
+.admin-page h1 { font-family: Georgia, serif; }
+.admin-page p { margin-block: 1rem; }
+@media (max-width: 38rem) {
+  .progress-card, .tiers { grid-template-columns: 1fr; }
+}
