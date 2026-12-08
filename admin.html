@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#102b22">
   <title>Manage rankings · Members’ Pledge</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/netlify-auth-providers@1.0.0-alpha5/lib/netlify.js" defer></script>
+  <script src="admin.js" defer></script>
 </head>
 <body>
   <header class="top">
@@ -15,17 +17,30 @@
     <div class="card">
       <div class="card-heading">
         <h1>Manage rankings</h1>
-        <p>Sign in to GitHub with an account that has write access to this repository.</p>
+        <p>Edit member names and fundraising totals. Amounts are cumulative and entered in pesos.</p>
       </div>
       <div class="admin-steps">
-        <a class="button" href="https://github.com/eduardthewriter/Ipadayun-an-Pasko-7.0-Members-Pledge-Tracker/blob/main/rankings.json">Open rankings on GitHub</a>
-        <ol>
-          <li>Click the pencil icon to edit <code>rankings.json</code>.</li>
-          <li>Update each member’s cumulative <code>amount</code> in pesos.</li>
-          <li>Commit your changes to <code>main</code>. GitHub Pages will republish the rankings.</li>
-        </ol>
+        <button class="button" id="sign-in" type="button">Sign in with GitHub</button>
+        <p id="editor-status" class="editor-status" role="status">Use a GitHub account with write access to the tracker repository.</p>
+        <form id="ranking-form" hidden>
+          <fieldset>
+            <legend class="sr-only">Member totals</legend>
+            <div id="member-rows"></div>
+            <div class="editor-actions">
+              <button class="secondary-button" id="add-member" type="button">Add member</button>
+              <button class="button" type="submit">Save rankings</button>
+            </div>
+          </fieldset>
+        </form>
       </div>
     </div>
   </main>
+  <template id="member-template">
+    <div class="member-row">
+      <label>Member name<input name="member" type="text" required></label>
+      <label>Total raised (₱)<input name="amount" type="number" inputmode="decimal" min="0" step="0.01" required></label>
+      <button class="secondary-button" type="button">Remove</button>
+    </div>
+  </template>
 </body>
 </html>
