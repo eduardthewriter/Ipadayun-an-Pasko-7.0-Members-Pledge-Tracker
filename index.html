@@ -3,79 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#24090b">
-  <meta name="description" content="Public Members’ Pledge fundraising rankings for Ipadayun An Pasko 7.0.">
-  <title>Members’ Pledge | Ipadayun An Pasko 7.0</title>
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#102b22">
+  <meta name="description" content="Follow the Rotaract members’ fundraising rankings for Ipadayun An Pasko 7.0.">
+  <title>Members’ Pledge · Ipadayun An Pasko 7.0</title>
   <link rel="stylesheet" href="style.css">
   <script src="leaderboard.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <nav aria-label="Main navigation" class="wrap">
+  <header class="top">
+    <nav class="shell" aria-label="Main navigation">
       <a class="brand" href="./">Rotaract <span>District 3860</span></a>
-      <div class="navlinks">
+      <div class="nav-links">
         <a href="#rankings">Rankings</a>
-        <a href="#incentives">Incentives</a>
-        <a href="https://github.com/eduardthewriter/Ipadayun-an-Pasko-7.0-Members-Pledge-Tracker/blob/main/rankings.json">Admin</a>
+        <a class="admin-link" href="admin.html">Admin</a>
       </div>
     </nav>
   </header>
   <main>
-    <h1 class="sr-only">Members’ Pledge</h1>
-    <div class="banner">
-      <img src="banner.jpg" width="1600" height="700" alt="Ipadayun An Pasko 7.0, presented by Rotaract District 3860 and the Rotaract Clubs of Greater Calbayog and Greater Northwest Samar State University">
-    </div>
-    <div class="wrap content">
-      <section class="progress-card pledge-card" aria-labelledby="pledge-title">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="shell hero-grid">
         <div>
-          <h2 id="pledge-title">Pledge per member</h2>
-          <p class="total">₱7,000–₱8,000</p>
+          <h1 id="page-title">Members’<br>Pledge</h1>
+          <p class="hero-copy">Follow how much each Rotaract member has raised for Ipadayun An Pasko 7.0.</p>
+          <a class="button" href="#rankings">View rankings</a>
         </div>
-        <p>Each Rotaract member aims to raise this amount for Ipadayun An Pasko 7.0.</p>
-      </section>
-
-      <section class="progress-card" aria-labelledby="progress-title">
-        <div>
-          <h2 id="progress-title">Total raised by members</h2>
-          <p class="total" id="total">—</p>
+        <img class="event-logo" src="logo.png" alt="Ipadayun An Pasko 7.0" width="6000" height="3375" fetchpriority="high">
+        <div class="pledge">
+          <span>Fundraising pledge per member</span>
+          <strong>₱7,000–₱8,000</strong>
         </div>
-        <div class="goal">
-          <p><span>₱100,000 shared goal</span><strong id="percent">—</strong></p>
-          <progress id="progress" max="100000" aria-label="Progress toward the ₱100,000 fundraising goal"></progress>
-        </div>
-      </section>
-
-      <section id="rankings" class="panel" aria-labelledby="rankings-title">
-        <div class="panel-heading">
+      </div>
+    </section>
+    <div class="shell main-grid">
+      <section id="rankings" class="card" aria-labelledby="rankings-title">
+        <div class="card-heading">
           <h2 id="rankings-title">Member rankings</h2>
-          <p>Ranked by amount raised, with progress shown toward the ₱7,000 minimum pledge.</p>
+          <p>Ordered by amount raised. Members with equal totals share a rank.</p>
         </div>
         <p id="status" class="status" role="status">Loading rankings…</p>
         <noscript><p class="status">Enable JavaScript to view the rankings.</p></noscript>
-        <table id="leaderboard" hidden aria-labelledby="rankings-title">
-          <thead><tr><th scope="col">Rank</th><th scope="col">Member</th><th scope="col">Amount raised</th></tr></thead>
+        <table id="leaderboard" aria-labelledby="rankings-title" hidden>
+          <thead><tr><th scope="col">Rank</th><th scope="col">Member</th><th scope="col">Raised</th></tr></thead>
           <tbody></tbody>
         </table>
       </section>
-
-      <section id="incentives" class="incentives" aria-labelledby="incentives-title">
-        <h2 id="incentives-title">DISCON 2027 registration incentives</h2>
-        <div class="tiers">
-          <article>
-            <h3>Tier 1 · Full sponsorship</h3>
-            <strong class="range">₱7,000–₱8,000</strong>
-            <p>Two members who raise this amount receive 100% registration sponsorship each.</p>
-          </article>
-          <article>
-            <h3>Tier 2 · Partial sponsorship</h3>
-            <strong class="range">₱5,000–₱6,000</strong>
-            <p>If no member reaches the Tier 1 target by the end of fundraising, two members who each raise this amount receive 50% registration sponsorship.</p>
-          </article>
+      <aside class="campaign card" aria-labelledby="campaign-title">
+        <h2 id="campaign-title">Campaign total</h2>
+        <p class="campaign-total" id="total">—</p>
+        <progress id="progress" max="100000" value="0" aria-label="Progress toward the ₱100,000 campaign goal"></progress>
+        <p class="campaign-meta"><span>₱100,000 goal</span><strong id="percent">—</strong></p>
+      </aside>
+      <details class="card incentives">
+        <summary>DISCON 2027 registration incentives</summary>
+        <div class="incentive-grid">
+          <section><h3>Full sponsorship</h3><p>Two members who raise ₱7,000–₱8,000 receive 100% registration sponsorship each.</p></section>
+          <section><h3>Partial sponsorship</h3><p>If no member reaches the Tier 1 target by the end of fundraising, two members who each raise ₱5,000–₱6,000 receive 50% registration sponsorship.</p></section>
         </div>
-      </section>
+      </details>
     </div>
   </main>
-  <footer class="wrap">Ipadayun An Pasko 7.0 <span>·</span> Rotaract District 3860</footer>
+  <footer class="shell">Rotaract Clubs of Greater Calbayog and Greater Northwest Samar State University</footer>
 </body>
 </html>

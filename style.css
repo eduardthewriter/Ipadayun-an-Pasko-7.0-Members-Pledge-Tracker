@@ -1,86 +1,82 @@
 :root {
-  color-scheme: dark;
-  --wine: #24090b;
-  --forest: #0b271d;
-  --cream: #fff5e0;
-  --muted: #d9c9b1;
-  --gold: #f4d17c;
-  --edge: #c4984c55;
-  font-family: "Segoe UI", system-ui, sans-serif;
-  color: var(--cream);
-  background: #071b14;
+  --forest: #102b22;
+  --deep: #0a2119;
+  --green: #245341;
+  --gold: #f0ce86;
+  --paper: #f7f3e9;
+  --ink: #192c24;
+  --muted: #546359;
+  --line: #e4dfd0;
+  font: 100%/1.55 "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: radial-gradient(ellipse at 88% 10%, #73101499, transparent 47%),
-    linear-gradient(#310e11 0%, #1d1611 43%, #0a2a1e 75%, #071b14);
-  line-height: 1.55;
-}
+body { margin: 0; }
 a { color: inherit; }
-a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-.wrap { width: min(100% - 2rem, 68rem); margin-inline: auto; }
-.topbar { background: var(--wine); border-bottom: 1px solid var(--edge); }
-.topbar nav { display: flex; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; flex-wrap: wrap; padding-block: .9rem; }
-.topbar a { text-decoration: none; }
-.topbar a:hover { color: var(--gold); }
-.brand { font: 700 1.2rem Georgia, serif; }
-.brand span { padding-left: .35rem; color: var(--gold); font: 600 .875rem "Segoe UI", sans-serif; }
-.navlinks { display: flex; gap: clamp(.8rem, 3vw, 1.6rem); align-items: center; font-size: .9rem; }
-.navlinks a:last-child { border: 1px solid var(--edge); border-radius: 999px; padding: .3rem .8rem; }
-.banner { max-width: 83rem; margin-inline: auto; }
-.banner img { display: block; width: 100%; height: auto; mask-image: linear-gradient(black 95%, transparent); }
-.content { position: relative; margin-top: clamp(-1.6rem, -2vw, -.25rem); }
-h2, h3, p { margin: 0; }
-h2 { font: 700 clamp(1.6rem, 4.5vw, 2.35rem)/1.15 Georgia, serif; }
-.progress-card, .panel, .tiers article { border: 1px solid var(--edge); border-radius: 1rem; }
-.progress-card {
+a:focus-visible, summary:focus-visible { outline: 3px solid #ba7b20; outline-offset: 5px; }
+h1, h2, h3, p { margin: 0; }
+.shell { width: min(100% - 2.5rem, 69rem); margin-inline: auto; }
+.top { background: var(--deep); color: white; border-bottom: 1px solid #fff2; }
+.top nav, .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.4rem; }
+.top nav { justify-content: space-between; min-height: 4.3rem; padding-block: .65rem; }
+.top a { text-decoration: none; }
+.top a:hover { color: var(--gold); }
+.brand { font: 700 1.3rem Georgia, serif; }
+.brand span { margin-left: .25rem; color: var(--gold); font: 600 .875rem "Segoe UI", sans-serif; }
+.admin-link { padding: .35rem .85rem; border: 1px solid #ffffff45; border-radius: .35rem; }
+.hero { color: #fff8e8; background: radial-gradient(ellipse at 76% 34%, #425235, transparent 56%), var(--forest); }
+.hero-grid {
   display: grid;
-  grid-template-columns: minmax(12rem, auto) minmax(0, 1fr);
+  grid-template-columns: 1fr minmax(0, 1.08fr);
   align-items: center;
-  gap: .75rem 2rem;
-  background: linear-gradient(120deg, #321510, #201c15);
-  box-shadow: 0 14px 40px #0004;
-  padding: clamp(1rem, 3vw, 1.65rem);
+  gap: 1.5rem;
+  padding-block: clamp(2.25rem, 6vw, 4.2rem) 1.4rem;
 }
-.progress-card h2 { font: 600 1rem "Segoe UI", sans-serif; color: var(--muted); }
-.pledge-card { margin-bottom: 1rem; }
-.pledge-card > p { color: var(--muted); }
-.total { color: var(--gold); font: 700 clamp(2.2rem, 6vw, 3.3rem)/1.2 Georgia, serif; overflow-wrap: anywhere; }
-.goal p { display: flex; justify-content: space-between; gap: .75rem; }
-.goal strong { color: var(--gold); }
-progress { width: 100%; height: .7rem; display: block; margin-top: .65rem; border: 0; border-radius: 1rem; overflow: hidden; background: #ffffff24; color: var(--gold); }
-progress::-webkit-progress-bar { background: #ffffff24; }
-progress::-webkit-progress-value { background: linear-gradient(90deg, #bc7b32, var(--gold)); }
-progress::-moz-progress-bar { background: var(--gold); }
-.panel { margin-top: 2rem; overflow: hidden; background: #10281f; }
-.panel-heading { padding: clamp(1rem, 3vw, 1.65rem); }
-.panel-heading p, .tiers p, .status { color: var(--muted); margin-top: .35rem; }
-.status { padding: 1.25rem clamp(1rem, 3vw, 1.65rem); border-top: 1px solid var(--edge); margin: 0; }
+h1, h2 { font-family: Georgia, serif; }
+.hero h1 { font-size: clamp(3.35rem, 9vw, 6.75rem); line-height: .92; letter-spacing: -.065em; }
+.hero-copy { max-width: 30rem; margin-top: 1.15rem; color: #f4ead5; font-size: 1.1rem; }
+.button { display: inline-block; padding: .62rem 1.15rem; border-radius: .35rem; background: var(--gold); color: #241b0b; font-weight: 700; text-decoration: none; }
+.button:hover { background: #ffe0a0; }
+.hero .button { margin-top: 1.3rem; }
+.event-logo { display: block; width: 100%; height: auto; }
+.pledge { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; border-top: 1px solid #f0ce8666; padding-block: 1rem 0; }
+.pledge strong { color: var(--gold); font: 700 clamp(1.85rem, 4.5vw, 2.8rem)/1.1 Georgia, serif; }
+.main-grid { display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; padding-block: 1.6rem 2.5rem; }
+.card { background: #fffdf7; border: 1px solid var(--line); border-radius: .85rem; }
+.card-heading, .campaign, .admin-steps { padding: clamp(1rem, 3vw, 1.55rem); }
+.card h2 { font-size: clamp(1.35rem, 3vw, 1.85rem); line-height: 1.15; }
+.card-heading p, .status, .incentive-grid p { color: var(--muted); }
+.card-heading p, .incentive-grid p { margin-top: .4rem; }
+.status { border-top: 1px solid var(--line); padding: 1rem clamp(1rem, 3vw, 1.55rem); }
 table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-th, td { padding: .8rem clamp(.55rem, 2.2vw, 1.4rem); text-align: left; border-top: 1px solid var(--edge); overflow-wrap: anywhere; }
-thead { color: var(--gold); background: #ffffff07; font-size: .875rem; }
-thead th:first-child { width: clamp(3.2rem, 12%, 6rem); }
-thead th:last-child { width: clamp(6rem, 32%, 12rem); }
+th, td { padding: .7rem clamp(.5rem, 2vw, 1rem); text-align: left; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+thead { background: #edeee3; }
+thead th:first-child { width: clamp(3rem, 13%, 5rem); }
+thead th:last-child { width: clamp(6.25rem, 38%, 13rem); }
 th:last-child, td:last-child { text-align: right; }
 td { font-variant-numeric: tabular-nums; }
-td:first-child { color: var(--gold); font-weight: 700; }
-.pledge-status { display: block; margin-top: .2rem; color: var(--muted); font-size: .875rem; }
-tbody tr:nth-child(even) { background: #ffffff06; }
-.incentives { margin-block: 2.5rem; }
-.incentives h2 { margin-bottom: 1rem; }
-.tiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.tiers article { background: #10281f; padding: clamp(1rem, 3vw, 1.5rem); }
-.tiers h3 { font-size: 1rem; }
-.range { display: block; margin-block: .4rem; color: var(--gold); font: 700 1.65rem Georgia, serif; }
-footer { border-top: 1px solid var(--edge); padding-block: 1.1rem 2rem; color: var(--muted); font-size: .875rem; }
-footer span { color: var(--gold); }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.admin-page { padding-block: 2rem; }
-.admin-page h1 { font-family: Georgia, serif; }
-.admin-page p { margin-block: 1rem; }
-@media (max-width: 38rem) {
-  .progress-card, .tiers { grid-template-columns: 1fr; }
+td:first-child, td:last-child { font-weight: 700; }
+.pledge-status { display: block; color: var(--muted); font-size: .875rem; font-weight: 400; }
+.campaign-total { margin-top: .65rem; color: var(--green); font: 700 clamp(1.8rem, 4vw, 2.6rem) Georgia, serif; overflow-wrap: anywhere; }
+progress { display: block; width: 100%; height: .72rem; margin-block: .65rem .4rem; accent-color: var(--green); }
+.campaign-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .15rem .5rem; color: var(--muted); }
+.campaign-meta strong { color: var(--green); }
+.incentives { grid-column: 1 / -1; padding: 1rem 1.25rem; }
+summary { cursor: pointer; font-weight: 700; }
+.incentive-grid { margin-top: .9rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.incentive-grid h3 { font-size: 1rem; }
+footer { border-top: 1px solid var(--line); padding-block: 1.2rem 2rem; color: var(--muted); }
+.admin-main { max-width: 46rem; margin-block: 2.5rem; }
+.admin-main h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.08; }
+.admin-steps { border-top: 1px solid var(--line); }
+.admin-steps li + li { margin-top: .45rem; }
+@media (max-width: 43rem) {
+  .hero-grid, .main-grid, .incentive-grid { grid-template-columns: 1fr; }
+  .event-logo { width: min(100%, 28rem); justify-self: center; }
+}
+@media (max-width: 25rem) {
+  .shell { width: calc(100% - 1.4rem); }
+  .top nav, .nav-links { column-gap: .6rem; }
 }

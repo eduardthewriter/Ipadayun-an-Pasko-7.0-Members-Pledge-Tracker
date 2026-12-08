@@ -3,16 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Manage rankings | Members’ Pledge</title>
+  <meta name="theme-color" content="#102b22">
+  <title>Manage rankings · Members’ Pledge</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="wrap admin-page">
-    <a href="./">Back to rankings</a>
-    <h1>Manage rankings</h1>
-    <p>Sign in to GitHub with the account that manages the Members’ Pledge repository.</p>
-    <p>Open <code>rankings.json</code>, select the pencil icon, update the member totals, and commit to the publishing branch.</p>
-    <p><a href="https://github.com/eduardthewriter/Ipadayun-an-Pasko-7.0-Members-Pledge-Tracker/blob/main/rankings.json">Open rankings.json on GitHub</a></p>
+  <header class="top">
+    <nav class="shell" aria-label="Main navigation"><a class="brand" href="./">Rotaract <span>District 3860</span></a><a href="./#rankings">Back to rankings</a></nav>
+  </header>
+  <main class="shell admin-main">
+    <div class="card">
+      <div class="card-heading">
+        <h1>Manage rankings</h1>
+        <p>Sign in to GitHub with an account that has write access to this repository.</p>
+      </div>
+      <div class="admin-steps">
+        <a class="button" href="https://github.com/eduardthewriter/Ipadayun-an-Pasko-7.0-Members-Pledge-Tracker/blob/main/rankings.json">Open rankings on GitHub</a>
+        <ol>
+          <li>Click the pencil icon to edit <code>rankings.json</code>.</li>
+          <li>Update each member’s cumulative <code>amount</code> in pesos.</li>
+          <li>Commit your changes to <code>main</code>. GitHub Pages will republish the rankings.</li>
+        </ol>
+      </div>
+    </div>
   </main>
 </body>
 </html>
